@@ -1,0 +1,80 @@
+@layer components {
+  .glow-button {
+    @apply relative overflow-hidden;
+  }
+
+  .glow-button::before {
+    content: '';
+    @apply absolute inset-0 rounded-lg bg-gradient-to-r from-primary to-accent opacity-0 transition-opacity duration-300 hover:opacity-20;
+  }
+
+  .hover-lift {
+    @apply transition-transform hover:scale-105 hover:-translate-y-1 duration-300;
+  }
+
+  .gradient-border::after {
+    content: '';
+    @apply absolute inset-0 rounded-xl sm:rounded-2xl bg-gradient-to-r from-primary/30 to-accent/30 opacity-0 group-hover:opacity-100 transition-opacity duration-300;
+    pointer-events: none;
+  }
+
+  .bg-mesh {
+    background: 
+      radial-gradient(circle at 20% 50%, hsl(220 70% 55% / 0.1) 0%, transparent 50%),
+      radial-gradient(circle at 80% 80%, hsl(280 70% 60% / 0.1) 0%, transparent 50%),
+      var(--background);
+  }
+
+  .animate-pulse-glow {
+    animation: pulse-glow 3s ease-in-out infinite;
+  }
+
+  @keyframes pulse-glow {
+    0%, 100% { opacity: 0.3; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(1.05); }
+  }
+
+  .animate-float {
+    animation: float 3s ease-in-out infinite;
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(10px); }
+  }
+}
+
+@layer utilities {
+  .container {
+    @apply mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl;
+  }
+
+  /* Responsive typography utilities */
+  .text-responsive-sm {
+    @apply text-xs sm:text-sm;
+  }
+
+  .text-responsive-base {
+    @apply text-sm sm:text-base;
+  }
+
+  .text-responsive-lg {
+    @apply text-base sm:text-lg;
+  }
+
+  .gap-responsive {
+    @apply gap-3 sm:gap-4 lg:gap-6;
+  }
+
+  .p-responsive {
+    @apply p-3 sm:p-6;
+  }
+
+  .px-responsive {
+    @apply px-3 sm:px-6;
+  }
+
+  .py-responsive {
+    @apply py-3 sm:py-6;
+  }
+}
